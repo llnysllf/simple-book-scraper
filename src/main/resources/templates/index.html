@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>com.scraper.book_scraper_app.Book Scraper</title>
+</head>
+<body>
+<h1>com.scraper.book_scraper_app.Book Scraper</h1>
+<p>Enter a URL to scrape for books. (e.g., http://books.toscrape.com/)</p>
+
+<form action="#" th:action="@{/scrape}" method="post">
+    <input type="text" name="url" size="50" placeholder="Enter URL here" required>
+    <button type="submit">Scrape</button>
+</form>
+
+</body>
+</html>

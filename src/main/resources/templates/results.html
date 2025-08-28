@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Scrape Results</title>
+    <style>
+        body { font-family: sans-serif; }
+        table { border-collapse: collapse; width: 80%; margin: 20px auto; }
+        th, td { border: 1px solid #dddddd; text-align: left; padding: 8px; }
+        thead { background-color: #f2f2f2; }
+        a { color: #0066cc; }
+    </style>
+</head>
+<body>
+
+<h1>Scraping Results</h1>
+<p>Found <strong th:text="${#lists.size(books)}">0</strong> books.</p>
+<p><a href="/">Scrape another URL</a></p>
+
+<table th:if="${not #lists.isEmpty(books)}">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Price</th>
+        <th>Stock Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="book : ${books}">
+        <td th:text="${book.title}">A Light in the Attic</td>
+        <td th:text="'£' + ${book.price}">£51.77</td>
+        <td th:text="${book.stockStatus}">In stock</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
